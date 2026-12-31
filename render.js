@@ -89,6 +89,25 @@
   mail.href = "mailto:" + C.email;
   socialWrap.appendChild(mail);
 
+  /* ---- Experience ---- */
+  var expList = $("exp-list");
+  (C.experience || []).forEach(function (x) {
+    var card = el("article", "exp-card");
+    card.setAttribute("data-reveal", "");
+    card.appendChild(el("div", "exp-roof roof-" + (x.color || "blue")));
+    var body = el("div", "exp-body");
+    var head = el("div", "exp-head");
+    head.appendChild(el("h3", "exp-title", x.title));
+    head.appendChild(el("span", "exp-dates", x.dates));
+    body.appendChild(head);
+    body.appendChild(el("p", "exp-org", x.org));
+    var ul = el("ul", "exp-points");
+    (x.points || []).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    body.appendChild(ul);
+    card.appendChild(body);
+    expList.appendChild(card);
+  });
+
   /* ---- Projects ---- */
   var grid = $("proj-grid");
   (C.projects || []).forEach(function (p) {

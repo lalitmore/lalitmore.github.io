@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Lalit More — Computer Science & Data Science student. AI engineer building distributed systems and ML pipelines. Portfolio of selected projects." />
+  <meta name="description" content="Lalit More — Computer Science & Data Science student at the University of Pittsburgh and Data Science Intern at Gordon Food Service. Data pipelines and multi-agent LLM applications." />
   <meta name="author" content="Lalit More" />
   <meta name="theme-color" content="#C91A09" />
 
   <!-- Open Graph (link previews on social / messaging) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Lalit More — CS + Data Science Portfolio" />
-  <meta property="og:description" content="AI engineer building distributed systems and ML pipelines." />
+  <meta property="og:description" content="Data Science Intern building data pipelines and multi-agent LLM applications." />
 
   <title>Lalit More // CS + Data Science</title>
 
@@ -216,6 +216,19 @@
     .stat-val { font-family: var(--font-display); font-weight: 700; font-size: 32px; color: var(--lego-black); line-height: 1; }
     .stat-lab { font-size: 13px; color: rgba(0,0,0,0.55); font-weight: 600; letter-spacing: 0.5px; }
 
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--page-bg); }
+    .exp-list { display: grid; gap: 24px; }
+    .exp-card { background: white; border-radius: 12px; border: 3px solid var(--lego-black); box-shadow: 6px 6px 0 var(--lego-black); overflow: hidden; }
+    .exp-roof { height: 16px; }
+    .exp-body { border-top: 3px solid var(--lego-black); padding: 20px 24px 22px; }
+    .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 20px; flex-wrap: wrap; }
+    .exp-title { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.25; }
+    .exp-dates { font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--lego-dgray); }
+    .exp-org { font-weight: 800; font-size: 15px; color: var(--lego-blue); margin-bottom: 10px; }
+    .exp-points { padding-left: 20px; color: var(--lego-dgray); font-weight: 600; font-size: 14.5px; line-height: 1.6; }
+    .exp-points li + li { margin-top: 6px; }
+
     /* ── PROJECTS ── */
     #projects { background: white; }
     .filters { display: flex; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
@@ -271,7 +284,7 @@
 
     /* ── SKILLS ── */
     #skills { background: var(--lego-blue); box-shadow: 0 8px 0 var(--lego-blue-dk); }
-    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
     .skill-brick { background: white; border-radius: 10px; border: 3px solid var(--lego-black); box-shadow: 5px 5px 0 var(--lego-black); overflow: hidden; transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
     .skill-brick:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--lego-black); }
     .skill-roof { padding: 10px 16px 8px; display: flex; flex-direction: column; gap: 7px; }
@@ -341,6 +354,7 @@
         <span class="logo-badge" id="nav-set">SET</span>
       </a>
       <div class="nav-links">
+        <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#skills"   class="nav-link">Skills</a>
         <a href="#about"    class="nav-link">About</a>
@@ -352,6 +366,7 @@
   </nav>
 
   <nav id="mobile-nav" aria-label="Mobile">
+    <a href="#experience" data-close>🟠 Experience</a>
     <a href="#projects" data-close>🔵 Projects</a>
     <a href="#skills"   data-close>🔴 Skills</a>
     <a href="#about"    data-close>🟡 About</a>
@@ -382,6 +397,17 @@
       </div>
     </section>
 
+    <!-- ░░ EXPERIENCE ░░ -->
+    <section id="experience">
+      <div class="wrap">
+        <div data-reveal>
+          <span class="sec-eyebrow">Work Log</span>
+          <h2 class="sec-title ul-blue"><span class="underline">Experience</span></h2>
+        </div>
+        <div class="exp-list" id="exp-list"></div>
+      </div>
+    </section>
+
     <!-- ░░ PROJECTS ░░ -->
     <section id="projects">
       <div class="wrap">
@@ -392,7 +418,7 @@
         <div class="filters" data-reveal role="group" aria-label="Filter projects">
           <button class="filter active" data-filter="all">🧱 All Builds</button>
           <button class="filter" data-filter="swe">⚙️ Software</button>
-          <button class="filter" data-filter="ai">🧠 AI/ML</button>
+          <button class="filter" data-filter="ds">🧠 AI/ML</button>
         </div>
         <div class="proj-grid" id="proj-grid"></div>
       </div>
